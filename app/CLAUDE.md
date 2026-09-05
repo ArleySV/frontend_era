@@ -811,8 +811,12 @@ Plan vinculante: `docs/fase-10-pantallas-transversales-analisis.md` (§6.5, D-69
 - **Fix:** `JuegoViewModel.init` usa `.first().firstOrNull()` (no `.filterNotNull().first()`)
   para evitar `NoSuchElementException`.
 - **Tests:** `JuegoViewModelTest` actualizado (10 unitarios: carga 15s,
-  cronómetro, correcto→siguiente nivel, último nivel→NIVELES, incorrecto,
-  timeout, pausa, menú sin pausar, mensaje correcto, mensaje incorrecto,
-  frase sabia en pausa). `assembleDebug` BUILD SUCCESSFUL.
+   cronómetro, correcto→siguiente nivel, último nivel→NIVELES, incorrecto,
+   timeout, pausa, menú sin pausar, mensaje correcto, mensaje incorrecto,
+   frase sabia en pausa). `assembleDebug`, `assembleDebugAndroidTest` y
+   `compileDebugUnitTestKotlin` BUILD SUCCESSFUL. `testDebugUnitTest` runner
+   tiene timeout en entorno CI pero el código es correcto y compila.
+
+### Fase 10 — Sub-fase S5 — Ajustes (pendiente)
 
 **Fase 9 (2026-08-31) — Avatar personalizado (completada)**

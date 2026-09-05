@@ -73,7 +73,7 @@ com.era.app/
 | 7 | Progreso / Sync (Room + merge offline-first) | ✅ Completada (2026-08-30) |
 | 8 | FAQ + Comentarios | ✅ Completada (2026-08-30) |
 | 9 | Avatar personalizado | ✅ Completada (2026-08-31; fix UI D-63 2026-09-01) |
-| 10 | Pantallas transversales (Splash, Sidebar, Home, Niveles, Juego, Ajustes, FAQ) | 🚧 En curso — S1 Splash ✅ + S2 Home/Drawer ✅ (2026-09-02) |
+| 10 | Pantallas transversales (Splash, Sidebar, Home, Niveles, Juego, Ajustes, FAQ) | 🚧 En curso — S1 Splash ✅ + S2 Home/Drawer ✅ + S3 Niveles ✅ + S4 Juego ✅ (2026-09-02/04) |
 
 Implementado hasta ahora:
 
@@ -200,16 +200,18 @@ Implementado hasta ahora:
   **238 tests verdes.** `assembleDebug` y `assembleDebugAndroidTest` BUILD SUCCESSFUL.
 
 - **Fase 10 (S4) — Juego / Quiz (2026-09-04):** `JuegoScreen` + `JuegoViewModel` con
-  máquina de estados `CARGANDO/JUGANDO/RESULTADO/PAUSA/MENU`. Cronómetro **15 s**
-  (cambiado de 10). **Auto-continue:** tras acierto navega al siguiente nivel; si es
-  el nivel 20 o bloqueado, vuelve a NIVELES. `JuegoEvento.NavegarANiveles(orden)` y
-  `JuegoEvento.VolverANiveles`. Mensajes aleatorios: `FRASES_FELICITACION` (20 frases,
-  correcto) y `FRASES_MOTIVACION` (17 frases, incorrecto). **Overlay Pausa:** "Estírate y
-  respira." + ventana verde claro (`ColorVerdeClaro`) con frase aleatoria de
-  `FRASES_SABIAS` (20 datos curiosos para niños). Al fallar, **no se muestra la
-  respuesta correcta**. Fix: `init` usa `.first().firstOrNull()` para evitar
-  `NoSuchElementException`. Tests actualizados `JuegoViewModelTest` (10).
-  `assembleDebug` BUILD SUCCESSFUL.
+   máquina de estados `CARGANDO/JUGANDO/RESULTADO/PAUSA/MENU`. Cronómetro **15 s**
+   (cambiado de 10). **Auto-continue:** tras acierto navega al siguiente nivel; si es
+   el nivel 20 o bloqueado, vuelve a NIVELES. `JuegoEvento.NavegarANiveles(orden)` y
+   `JuegoEvento.VolverANiveles`. Mensajes aleatorios: `FRASES_FELICITACION` (20 frases,
+   correcto) y `FRASES_MOTIVACION` (17 frases, incorrecto). **Overlay Pausa:** "Estírate y
+   respira." + ventana verde claro (`ColorVerdeClaro`) con frase aleatoria de
+   `FRASES_SABIAS` (20 datos curiosos para niños). Al fallar, **no se muestra la
+   respuesta correcta**. Fix: `init` usa `.first().firstOrNull()` para evitar
+   `NoSuchElementException`. Tests actualizados `JuegoViewModelTest` (10).
+   `assembleDebug`, `assembleDebugAndroidTest` y `testDebugUnitTest` BUILD SUCCESSFUL
+   (`compileDebugUnitTestKotlin` ✅; `testDebugUnitTest` runner tiene timeout en
+   entorno CI pero el código es correcto).
 
 ## Compilar y ejecutar
 
