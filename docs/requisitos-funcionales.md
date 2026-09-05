@@ -212,7 +212,7 @@ Condición de derrota: el cronómetro llega a cero sin que el usuario haya respo
 
 Manejo de intentos y pausa:
 - El usuario dispone de intentos ilimitados por nivel.
-- Después de 2 intentos fallidos consecutivos en el mismo nivel, el sistema mostrará automáticamente una ventana "Estírate y respira. Tómate un momento." El usuario deberá esperar 1 minuto antes de poder reintentar (cronómetro visible de 60 segundos).
+- Después de 2 intentos fallidos consecutivos en el mismo nivel, el sistema mostrará automáticamente una ventana "Estírate y respira. Tómate un momento." El usuario deberá esperar 15 segundos antes de poder reintentar (cronómetro visible de 15 segundos).
 
 Ventana de resultado:
 - Al superar el nivel: ventana inferior de felicitación, el sistema espera 3 segundos y continúa automáticamente al siguiente nivel disponible.
@@ -226,7 +226,7 @@ Pantalla de menú: Pantalla que se despliega cuando el usuario oprime el botón 
 1. El cronómetro inicia automáticamente al cargar la pregunta; no puede ser pausado por el usuario.
 2. Al seleccionar una respuesta, el cronómetro se detiene de inmediato y se procesa el resultado.
 3. El contador de intentos fallidos se reinicia al superar el nivel o al salir de la pantalla de niveles.
-4. La ventana de "Estírate y respira" mostrará una cuenta regresiva visible de 60 segundos; al finalizar el cronómetro reiniciará el nivel.
+4. La ventana de "Estírate y respira" mostrará una cuenta regresiva visible de 15 segundos; al finalizar el cronómetro reiniciará el nivel.
 5. El número de reintentos por nivel y a nivel general se registra en la base de datos para mostrarse en la pantalla de progreso.
 
 ---

@@ -65,7 +65,7 @@ necesarios (`GET /users/profile`, `POST /progress/sync`, `POST /progress/submit`
 | REQ-FUN-08 | CA1-CA3 | Menú lateral solo desde pantalla principal; cada opción redirige; cerrar sesión con confirmación. | Sidebar (D-66) |
 | REQ-FUN-09 | CA1-CA4 | Home tras autenticación; botón trivia → niveles (20); "Próximamente" visible e inactivo; hamburguesa. | Home (D-67) |
 | REQ-FUN-10 | CA1-CA6 | 20 niveles consecutivos; solo nivel 1 disponible al inicio; auto-desbloqueo; bloqueados no clicables; estado persistido/sincronizado; 1 pregunta con 3 opciones; imagen opcional; menú Salir/Continuar. | Niveles (D-68) |
-| REQ-FUN-11 | CA1-CA5 | Cronómetro 10 s automático; detener al responder; pausa 60 s tras 2 fallos; 3 s de resultado; reintentos registrados. | Juego (D-69) |
+| REQ-FUN-11 | CA1-CA5 | Cronómetro 10 s automático; detener al responder; **pausa 15 s** tras 2 fallos (cambiado de 60 s — ver nota D-81); 3 s de resultado; reintentos registrados. | Juego (D-69, D-81) |
 | REQ-FUN-12 | CA1-CA3 | Progreso: niveles/20, barra animada, reintentos acumulados. **(Ya implementado F7)** — integrar al sidebar. | Sidebar |
 | REQ-FUN-13 | CA1-CA5 | Preferencias locales aplicadas de inmediato; modo oscuro global; tamaño de texto global; sync con indicador; eliminar cuenta. | Ajustes (D-70/D-71) |
 | REQ-FUN-14 | CA1-CA4 | FAQ desde el menú lateral; botón enviar deshabilitado si vacío; confirmación. **(Ya implementado F8)** — integrar al sidebar. | Sidebar (D-72) |
@@ -297,7 +297,7 @@ Máquina de estados de la partida: `CARGANDO / JUGANDO / RESULTADO / PAUSA / MEN
   - **2 fallos consecutivos → overlay Pausa** (§13.8.2): emoji 🧘 56sp,
     "Estírate y respira." 24sp Bold, **ventana verde claro (`ColorVerdeClaro`)**
     con frase aleatoria de `FRASES_SABIAS` ("¿Sabías que...?"),
-    círculo 84dp con cuenta regresiva 60 s (borde 3dp blanco, 30sp Bold).
+    círculo 84dp con cuenta regresiva 15 s (borde 3dp blanco, 30sp Bold).
     Al llegar a 0 → cierra overlay, resetea racha, reinicia la pregunta (REQ-FUN-11 CA3).
 - **Overlay menu-nivel (§13.8.1):** modal centrado (fondo oscuro 55%, tarjeta gris
   `ColorSurface`, radio 24dp, max 340dp) con 3 botones pill: **Continuar** (texto
@@ -376,7 +376,8 @@ integración pendiente es **enrutarla desde el drawer** ("Preguntas frecuentes" 
 | D-66 | **Sidebar solo en Home** | `ModalNavigationDrawer` M3 (ancho 70%, max 289dp, scrim 50%) envolviendo únicamente `HomeScreen` (REQ-FUN-08 CA1). Cerrar sesión: diálogo + `limpiarToken()` + login con `popUpTo(0)`. | 2026-09-01 |
 | D-67 | **Home real** | Reemplaza `HomePlaceholderScreen`. Hero verde + saludo + card Trivia Escolar (→ Niveles) + card Próximamente (inactiva). Perfil por `GET /users/profile` con fallback offline-genérico. | 2026-09-01 |
 | D-68 | **Niveles** | UI sobre `obtenerNivelesConProgreso()` (Flow JOIN de Fase 7). Estados con tokens existentes; cabecera con imagen usando las 20 imágenes individuales `img_study1.jpg`…`img_study20.jpg` (O-3, cerrada). Bloqueante S3: las 20 imágenes en `res/drawable-nodpi/` antes de codificar. | 2026-09-01 |
-| D-69 | **Juego / Quiz** | 1 pregunta por nivel (catálogo), cronómetro 10 s, `registrarResultado` persiste y desbloquea; overlays menu-nivel y pausa 60 s; resultado 3 s. Adaptación de etiqueta "Pregunta X de 20" → "Nivel X de 20". | 2026-09-01 |
+| D-69 | **Juego / Quiz** | 1 pregunta por nivel (catálogo), cronómetro 10 s, `registrarResultado` persiste y desbloquea; overlays menu-nivel y pausa **15 s** (cambiado de 60 s — ver D-81); resultado 3 s. Adaptación de etiqueta "Pregunta X de 20" → "Nivel X de 20". | 2026-09-01 |
+| D-81 | **Pausa de 15 s** | REQ-FUN-11 CA3 modificado: la pausa tras 2 fallos consecutivos se reduce de 60 s a **15 s**. Aplica a `JuegoViewModel.iniciarPausa()`, `JuegoUiState.segundosPausa`, `OverlayPausa`. **Documentación cruzada:** `requisitos-funcionales.md` REQ-FUN-11, `historias-de-usuario.md` HU-13, `decisiones-tecnicas.md` §13.8.2/§14.14, `fase-08-faq-comentarios-analisis.md`. | 2026-09-04 |
 | D-70 | **Ajustes** | 6 filas según §14.10; añadir tokens `ColorSwitchTrackOn/Off`. Enlace Eliminar cuenta → flujo existente. | 2026-09-01 |
 | D-70a | **Persistencia de preferencias** | **Cerrada (DataStore):** decisión preexistente en `decisiones-tecnicas.md §14.10`. DataStore aprobado para preferencias de Ajustes. EncryptedSharedPreferences se reserva solo para el JWT. | 2026-09-01 |
 | D-71 | **Modo oscuro + tamaño de texto global** | `ERATheme(darkTheme, textScale)` con `darkColorScheme()` y `CompositionLocal` de escala (0.9/1.0/1.15). Estado leído en el arranque y aplicado en toda la app (REQ-FUN-13 CA2/CA3). Auditoría de colores hardcodeados → tokenizar. | 2026-09-01 |
@@ -514,8 +515,8 @@ instrumentados por pantalla ≈ 18-25. Total proyectado ≈ 265-290 unitarios.
 - [ ] Home con saludo, Trivia Escolar → Niveles y "Próximamente" inerte.
 - [ ] Niveles: 20 items con estados, solo disponibles/completados clicables,
       desbloqueo automático persistido (REQ-FUN-10).
-- [ ] Juego: cronómetro 10 s, resultado 3 s, pausa 60 s tras 2 fallos, menú
-      continuar/reiniciar/salir, sincronizable (REQ-FUN-11, CU-02).
+- [ ] Juego: cronómetro 10 s, resultado 3 s, pausa 15 s tras 2 fallos (D-81), menú
+       continuar/reiniciar/salir, sincronizable (REQ-FUN-11, CU-02).
 - [ ] Ajustes: 6 filas operativas con persistencia local, modo oscuro y escala de
       texto globales, sync con indicador, enlace a eliminar cuenta (REQ-FUN-13).
 - [ ] FAQ accesible desde el drawer (REQ-FUN-14).

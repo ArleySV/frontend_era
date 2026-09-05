@@ -125,7 +125,7 @@ class JuegoViewModelTest {
     }
 
     @Test
-    fun `dos fallos consecutivos activan pausa de 60s`() = runTest {
+    fun `dos fallos consecutivos activan pausa de 15s`() = runTest {
         repo.nivelesFlow.value = listOf(nivel(1, "DISPONIBLE", fallosConsecutivos = 1))
         vm = crearVm(1)
         advanceTimeBy(1)
@@ -133,7 +133,7 @@ class JuegoViewModelTest {
         vm.onOpcionClick(0)
         advanceTimeBy(1)
         assertEquals(FaseJuego.PAUSA, vm.uiState.value.fase)
-        assertEquals(60, vm.uiState.value.segundosPausa)
+        assertEquals(15, vm.uiState.value.segundosPausa)
         vm.onSalir()
         advanceUntilIdle()
     }

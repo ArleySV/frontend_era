@@ -768,7 +768,7 @@ Implementar como `ModalNavigationDrawer` de Compose.
 - Fondo casi opaco `rgba(2,51,51,0.94)`
 - Emoji 🧘 56sp, titulo "Estirate y respira." 24sp Bold blanco
 - Subtitulo "Tomate un momento." 16sp blanco 90%
-- Circulo cuenta regresiva 60s: 84dp diametro, borde 3dp blanco, numero 30sp Bold blanco
+- Circulo cuenta regresiva 15s: 84dp diametro, borde 3dp blanco, numero 30sp Bold blanco
 
 ```
 ┌─────────────────────────────────────────┐
@@ -778,7 +778,7 @@ Implementar como `ModalNavigationDrawer` de Compose.
 │     Tómate un momento.                  │  16sp, blanco 90%
 │                                         │
 │           ┌────────┐                    │  circulo 84dp
-│           │   60   │                    │  borde 3dp blanco
+│           │   15   │                    │  borde 3dp blanco
 │           └────────┘                    │  30sp Bold blanco
 └─────────────────────────────────────────┘
 ```
@@ -2056,7 +2056,7 @@ Fondo blanco, padding 24/16, lista vertical con gap 20dp entre tarjetas.
 │     Tómate un momento.                  │  16sp, blanco 90%
 │                                         │
 │           ┌────────┐                    │
-│           │   60   │                    │  circulo 84dp
+│           │   15   │                    │  circulo 84dp
 │           └────────┘                    │  borde 3dp blanco
 │                                         │  numero 30sp Bold blanco
 │                                         │
@@ -2065,7 +2065,7 @@ Fondo blanco, padding 24/16, lista vertical con gap 20dp entre tarjetas.
 
 - Emoji 🧘 56sp, titulo "Estirate y respira." 24sp Bold blanco
 - Subtitulo "Tomate un momento." 16sp blanco 90%
-- Circulo con cuenta regresiva de 60 segundos: 84dp diametro, borde 3dp blanco, numero 30sp Bold blanco
+- Circulo con cuenta regresiva de 15 segundos: 84dp diametro, borde 3dp blanco, numero 30sp Bold blanco
 - Al llegar a 0: cierra el overlay, resetea la racha de fallos, reinicia la pregunta automaticamente
 
 **Backend:** `POST /progress/submit` con respuestas al finalizar la trivia

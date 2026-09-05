@@ -181,13 +181,13 @@ class JuegoViewModel @Inject constructor(
         }
     }
 
-    // REQ-FUN-11 CA3: tras 2 fallos consecutivos, pausa de 60 s y reinicio.
+    // REQ-FUN-11 CA3: tras 2 fallos consecutivos, pausa de 15 s y reinicio.
     private fun iniciarPausa() {
         val frase = FRASES_SABIAS.random()
-        _uiState.update { it.copy(fase = FaseJuego.PAUSA, segundosPausa = 60, fraseSabia = frase) }
+        _uiState.update { it.copy(fase = FaseJuego.PAUSA, segundosPausa = 15, fraseSabia = frase) }
         pausaJob?.cancel()
         pausaJob = viewModelScope.launch {
-            repeat(60) {
+            repeat(15) {
                 delay(1000)
                 _uiState.update { it.copy(segundosPausa = it.segundosPausa - 1) }
             }
@@ -204,7 +204,7 @@ class JuegoViewModel @Inject constructor(
                 segundosRestantes = 15,
                 opcionSeleccionada = null,
                 resultadoCorrecto = null,
-                segundosPausa = 60,
+                segundosPausa = 15,
                 mensajeResultado = "",
             )
         }

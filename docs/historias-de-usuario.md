@@ -130,7 +130,7 @@
 **Historia de usuario:** Como usuario, quiero responder preguntas de trivia con un cronómetro y recibir retroalimentación inmediata, para mantenerme motivado, concentrado y aprender de mis errores sin frustrarme.
 **Criterios de aceptación:**
 1. Cada pregunta tiene un cronómetro regresivo de 10 segundos.
-2. Tras 2 fallos consecutivos, el sistema muestra una pausa de "Estírate y respira" de 1 minuto (60 segundos).
+2. Tras 2 fallos consecutivos, el sistema muestra una pausa de "Estírate y respira" de 15 segundos.
 3. Al superar un nivel, se muestra una ventana de felicitación y se avanza automáticamente en 3 segundos.
 4. El número de reintentos queda registrado para consultarse en la pantalla de progreso.
 **Prioridad:** Alta

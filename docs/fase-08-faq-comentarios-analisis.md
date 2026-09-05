@@ -58,7 +58,7 @@ He revisado las respuestas contra el estado real del proyecto:
 1. **¿Cómo empiezo a jugar?**
    Una vez que inicies sesión, presiona el botón "Trivia" en la pantalla principal para ver los 20 niveles. ¡Toca el Nivel 1 para comenzar!
 2. **¿Qué pasa si me equivoco en una pregunta?**
-   Tienes intentos ilimitados. Si fallas 2 veces seguidas, el sistema te pedirá un breve descanso de 60 segundos antes de reintentar. (Verificado: REQ-FUN-11).
+   Tienes intentos ilimitados. Si fallas 2 veces seguidas, el sistema te pedirá un breve descanso de 15 segundos antes de reintentar. (Verificado: REQ-FUN-11).
 3. **¿Para qué edades está recomendada la aplicación?**
    Está diseñada para niños de básica primaria, idealmente entre **7 y 11 años**. (Verificado: README).
 4. **¿Cómo se garantizan la seguridad y privacidad de mi hijo?**

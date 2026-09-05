@@ -10,7 +10,7 @@ data class JuegoUiState(
     val segundosRestantes: Int = 15,
     val opcionSeleccionada: Int? = null,
     val resultadoCorrecto: Boolean? = null,
-    val segundosPausa: Int = 60,
+    val segundosPausa: Int = 15,
     val mensajeResultado: String = "",
     val fraseSabia: String = "",
 )
