@@ -40,6 +40,9 @@ import com.era.app.ui.login.LoginScreen
 import com.era.app.ui.niveles.NivelesEvento
 import com.era.app.ui.niveles.NivelesScreen
 import com.era.app.ui.niveles.NivelesViewModel
+import com.era.app.ui.ajustes.AjustesEvento
+import com.era.app.ui.ajustes.AjustesScreen
+import com.era.app.ui.ajustes.AjustesViewModel
 import com.era.app.ui.perfil.EliminarCuentaScreen
 import com.era.app.ui.perfil.EliminarCuentaViewModel
 import com.era.app.ui.perfil.MiCuentaScreen
@@ -117,7 +120,7 @@ fun EraNavHost(
                 EraDrawerItem("perfil", EraIcons.AccountCircle, "Mi cuenta"),
                 EraDrawerItem("progreso", EraIcons.Assessment, "Progreso"),
                 EraDrawerItem("separador", EraIcons.Assessment, ""),
-                EraDrawerItem("ajustes", EraIcons.Settings, "Ajustes", habilitado = false),
+                EraDrawerItem("ajustes", EraIcons.Settings, "Ajustes"),
                 EraDrawerItem("faq", EraIcons.Help, "FAQ"),
                 EraDrawerItem("separador", EraIcons.Assessment, ""),
                 EraDrawerItem("cerrar_sesion", EraIcons.Logout, "Cerrar sesión"),
@@ -135,6 +138,7 @@ fun EraNavHost(
                         "perfil" -> navController.navigate(EraRoutes.PERFIL)
                         "progreso" -> navController.navigate(EraRoutes.PROGRESO)
                         "faq" -> navController.navigate(EraRoutes.FAQ)
+                        "ajustes" -> navController.navigate(EraRoutes.AJUSTES)
                         else -> scope.launch { drawerState.close() }
                     }
                 },
@@ -205,6 +209,17 @@ fun EraNavHost(
                 onContinuar = vm::onContinuar,
                 onReiniciar = vm::onReiniciar,
                 onSalir = vm::onSalir,
+            )
+        }
+
+        composable(EraRoutes.AJUSTES) {
+            AjustesScreen(
+                onVolver = { navController.popBackStack() },
+                onSesionExpirada = {
+                    navController.navigate(EraRoutes.LOGIN) {
+                        popUpTo(0) { inclusive = true }
+                    }
+                }
             )
         }
 

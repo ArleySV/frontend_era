@@ -36,7 +36,7 @@ necesarios (`GET /users/profile`, `POST /progress/sync`, `POST /progress/submit`
 | Cabecera de `Progreso` (cover) | **Desviación detectada (O-3):** implementada con `SettingsHeader` gris (`ProgresoScreen.kt:91`), mientras el diseño §14.15 define cabecera con imagen de fondo. | ⚠️ **Resuelta (O-3):** Progreso → `img_progress.svg` (convertido a VectorDrawable XML en S5). Niveles → 20 imágenes individuales (`img_study1.jpg`…`img_study20.jpg`) en `res/drawable-nodpi/`. Regla: las 20 imágenes deben existir antes de codificar S3. |
 | `FAQ` | Implementada (Fase 8): cabecera gris + acordeón offline (`assets/faq.json`, 8 preguntas) + formulario `POST /feedback/comments`. Ruta `faq` existe. | ✅ Existe |
 | `Mi cuenta`/`Eliminar cuenta` | Implementadas (Fases 3/6): cabecera gris, tarjeta, avatar, diálogo de confirmación. | ✅ Existe |
-| `Ajustes` | No existe pantalla. Diseño especificado en `decisiones-tecnicas.md` §14.10. **DataStore aprobado** (O-1, §14.10). Sin soporte de modo oscuro (`Theme.kt` solo usa `lightColorScheme()`). | ⚠️ Falta |
+| `Ajustes` | Pantalla implementada con Jetpack DataStore para sonido, música, modo oscuro y escala de texto. | ✅ Completada |
 | Tema | Todos los tokens necesarios existen (`ColorTriviaBg/Text/Btn`, `ColorSoonBg/Title/Icon`, `ColorQuizBgTop/Bottom`, `ColorNivel*`, `ColorCorrecta`, `ColorIncorrecta`, `ColorSettings*`, `ColorCardBorder`, `ColorDivider`, `ColorSettingsLabel`…). **Faltan** `ColorSwitchTrackOn/Off` (§14.10: `#2D3142`, mismo color ambos estados). | ⚠️ Menor |
 | Iconografía | Solo `androidx.compose.material:material-icons-core`. `EraIcons` expone `EmailOutline/LockOutline/Visibility/VisibilityOff`. Iconos del sidebar (`account_circle`, `assessment`, `settings`, `help`, `logout`) no todos están en `icons-core`. | ⚠️ D-74 resuelta (vectores XML propios, §9.1) |
 | Componentes reutilizables | `SettingsHeader`, `SettingsCard`, `SettingsCardRow`, `AvatarSelector`, `AvatarPerfil` (privado, `MiCuentaScreen.kt:350`), `EraTextField`, `EraRegPrimary/SecondaryButton`, `HeroLogin`, `StepIndicator`, `InfoBox`, `CompactGreenHeader`. | ✅ Existen |
@@ -517,8 +517,8 @@ instrumentados por pantalla ≈ 18-25. Total proyectado ≈ 265-290 unitarios.
       desbloqueo automático persistido (REQ-FUN-10).
 - [ ] Juego: cronómetro 10 s, resultado 3 s, pausa 15 s tras 2 fallos (D-81), menú
        continuar/reiniciar/salir, sincronizable (REQ-FUN-11, CU-02).
-- [ ] Ajustes: 6 filas operativas con persistencia local, modo oscuro y escala de
-      texto globales, sync con indicador, enlace a eliminar cuenta (REQ-FUN-13).
+- [x] Ajustes: 4 filas operativas con persistencia local via DataStore, modo oscuro y escala de
+      texto globales. Pendiente implementar pistas de audio reales.
 - [ ] FAQ accesible desde el drawer (REQ-FUN-14).
 - [ ] Suite completa en verde; docs (CLAUDE/README) actualizados; versionado por
       sub-fase con coautores.

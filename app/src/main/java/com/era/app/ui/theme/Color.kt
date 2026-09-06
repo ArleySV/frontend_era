@@ -63,3 +63,12 @@ val ColorSettingsLabel = Color(0xFF2D3142)
 val ColorDivider = Color(0xFFD8D8D8)
 val ColorCardBorder = Color(0xFFE6E6E6)
 val ColorVerdeClaro = Color(0xFFD4EDDA)
+
+// Dark Mode Tokens (Gris no tan intenso)
+val ColorDarkBackground = Color(0xFF1E1E1E)
+val ColorDarkSurface = Color(0xFF2D2D2D)
+val ColorDarkText = Color(0xFFE0E0E0)
+val ColorDarkTextMuted = Color(0xFFB0B0B0)
+
+// Ajustes Switch
+val ColorSwitchTrack = Color(0xFF2D3142)

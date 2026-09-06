@@ -65,6 +65,27 @@ private const val RUTA_CLOCK =
 private const val RUTA_PUZZLE =
     "M20.5 11H19V7c0-1.1-.9-2-2-2h-4V3.5C13 2.12 11.88 1 10.5 1S8 2.12 8 3.5V5H4c-1.1 0-1.99.9-1.99 2v3.8H3.5c1.49 0 2.7 1.21 2.7 2.7s-1.21 2.7-2.7 2.7H2V20c0 1.1.9 2 2 2h3.8v-1.5c0-1.49 1.21-2.7 2.7-2.7 1.49 0 2.7 1.21 2.7 2.7V22H17c1.1 0 2-.9 2-2v-4h1.5c1.38 0 2.5-1.12 2.5-2.5S21.88 11 20.5 11z"
 
+private const val RUTA_VOLUME_UP =
+    "M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"
+
+private const val RUTA_MUSIC_NOTE =
+    "M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"
+
+private const val RUTA_DARK_MODE =
+    "M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"
+
+private const val RUTA_TEXT_FIELDS =
+    "M2.5 4v3h5v12h3V7h5V4h-13zm19 5h-9v3h3v7h3v-7h3V9z"
+
+private const val RUTA_SYNC =
+    "M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"
+
+private const val RUTA_DELETE =
+    "M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"
+
+private const val RUTA_CHEVRON_RIGHT =
+    "M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"
+
 private val NodosVisibilidad = PathParser().parsePathString(RUTA_VISIBILITY).toNodes()
 private val NodosVisibilidadOff = PathParser().parsePathString(RUTA_VISIBILITY_OFF).toNodes()
 private val NodosAccountCircle = PathParser().parsePathString(RUTA_ACCOUNT_CIRCLE).toNodes()
@@ -75,6 +96,13 @@ private val NodosLogout = PathParser().parsePathString(RUTA_LOGOUT).toNodes()
 private val NodosMenu = PathParser().parsePathString(RUTA_MENU).toNodes()
 private val NodosClock = PathParser().parsePathString(RUTA_CLOCK).toNodes()
 private val NodosPuzzle = PathParser().parsePathString(RUTA_PUZZLE).toNodes()
+private val NodosVolumeUp = PathParser().parsePathString(RUTA_VOLUME_UP).toNodes()
+private val NodosMusicNote = PathParser().parsePathString(RUTA_MUSIC_NOTE).toNodes()
+private val NodosDarkMode = PathParser().parsePathString(RUTA_DARK_MODE).toNodes()
+private val NodosTextFields = PathParser().parsePathString(RUTA_TEXT_FIELDS).toNodes()
+private val NodosSync = PathParser().parsePathString(RUTA_SYNC).toNodes()
+private val NodosDelete = PathParser().parsePathString(RUTA_DELETE).toNodes()
+private val NodosChevronRight = PathParser().parsePathString(RUTA_CHEVRON_RIGHT).toNodes()
 
 object EraIcons {
 
@@ -185,6 +213,83 @@ object EraIcons {
         materialIcon(name = "Era.Puzzle") {
             addPath(
                 pathData = NodosPuzzle,
+                fill = SolidColor(Color.Black),
+                pathFillType = PathFillType.NonZero
+            )
+            this
+        }
+    }
+
+    val VolumeUp: ImageVector by lazy {
+        materialIcon(name = "Era.VolumeUp") {
+            addPath(
+                pathData = NodosVolumeUp,
+                fill = SolidColor(Color.Black),
+                pathFillType = PathFillType.NonZero
+            )
+            this
+        }
+    }
+
+    val MusicNote: ImageVector by lazy {
+        materialIcon(name = "Era.MusicNote") {
+            addPath(
+                pathData = NodosMusicNote,
+                fill = SolidColor(Color.Black),
+                pathFillType = PathFillType.NonZero
+            )
+            this
+        }
+    }
+
+    val DarkMode: ImageVector by lazy {
+        materialIcon(name = "Era.DarkMode") {
+            addPath(
+                pathData = NodosDarkMode,
+                fill = SolidColor(Color.Black),
+                pathFillType = PathFillType.NonZero
+            )
+            this
+        }
+    }
+
+    val TextFields: ImageVector by lazy {
+        materialIcon(name = "Era.TextFields") {
+            addPath(
+                pathData = NodosTextFields,
+                fill = SolidColor(Color.Black),
+                pathFillType = PathFillType.NonZero
+            )
+            this
+        }
+    }
+
+    val Sync: ImageVector by lazy {
+        materialIcon(name = "Era.Sync") {
+            addPath(
+                pathData = NodosSync,
+                fill = SolidColor(Color.Black),
+                pathFillType = PathFillType.NonZero
+            )
+            this
+        }
+    }
+
+    val Delete: ImageVector by lazy {
+        materialIcon(name = "Era.Delete") {
+            addPath(
+                pathData = NodosDelete,
+                fill = SolidColor(Color.Black),
+                pathFillType = PathFillType.NonZero
+            )
+            this
+        }
+    }
+
+    val ChevronRight: ImageVector by lazy {
+        materialIcon(name = "Era.ChevronRight") {
+            addPath(
+                pathData = NodosChevronRight,
                 fill = SolidColor(Color.Black),
                 pathFillType = PathFillType.NonZero
             )

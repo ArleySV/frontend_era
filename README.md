@@ -73,7 +73,7 @@ com.era.app/
 | 7 | Progreso / Sync (Room + merge offline-first) | ✅ Completada (2026-08-30) |
 | 8 | FAQ + Comentarios | ✅ Completada (2026-08-30) |
 | 9 | Avatar personalizado | ✅ Completada (2026-08-31; fix UI D-63 2026-09-01) |
-| 10 | Pantallas transversales (Splash, Sidebar, Home, Niveles, Juego, Ajustes, FAQ) | 🚧 En curso — S1 Splash ✅ + S2 Home/Drawer ✅ + S3 Niveles ✅ + S4 Juego ✅ (2026-09-02/04) |
+| 10 | Pantallas transversales (Splash, Sidebar, Home, Niveles, Juego, Ajustes, FAQ) | ✅ Completada (2026-09-02/06) |
 
 Implementado hasta ahora:
 

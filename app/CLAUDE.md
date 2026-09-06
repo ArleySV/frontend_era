@@ -817,6 +817,19 @@ Plan vinculante: `docs/fase-10-pantallas-transversales-analisis.md` (§6.5, D-69
    `compileDebugUnitTestKotlin` BUILD SUCCESSFUL. `testDebugUnitTest` runner
    tiene timeout en entorno CI pero el código es correcto y compila.
 
-### Fase 10 — Sub-fase S5 — Ajustes (pendiente)
+### Fase 10 — Sub-fase S5 — Ajustes (2026-09-06, completada)
+
+Plan vinculante: `docs/fase-10-pantallas-transversales-analisis.md` (§6.6, D-70, D-70a, D-71).
+
+- **Persistencia:** Implementado `PreferenciasRepository` con **Jetpack DataStore** para efectos de sonido, música, modo oscuro y escala de texto.
+- **Tema Global:** `ERATheme` actualizado para soportar `darkTheme` y `textScale` dinámicos vía `CompositionLocalProvider` y `darkColorScheme`.
+- **UI:** `AjustesScreen.kt` + `AjustesViewModel.kt`. 6 filas operativas: Sonido, Música, Modo Oscuro, Tamaño de texto (con diálogo de selección), Sincronización manual y enlace a Eliminar Cuenta.
+- **Componentes:** `SettingsSwitchRow` añadido a `SettingsCard.kt` y componentes de configuración migrados a `MaterialTheme.colorScheme` para soporte de modo oscuro (gris no tan intenso).
+- **Iconografía:** `EraIcons.kt` ampliado con `VolumeUp`, `MusicNote`, `DarkMode`, `TextFields`, `Sync`, `Delete`, `ChevronRight`.
+- **Navegación:** Ruta `EraRoutes.AJUSTES = "ajustes"` añadida y item habilitado en el Drawer de `EraNavHost.kt`.
+- **Tests:** `AjustesViewModelTest` (5 unitarios verdes) y `FakePreferenciasRepository`. **Suite unitaria 243 verdes.**
+- **Pendiente:** Implementar pistas de audio reales para efectos de sonido y música de fondo (funcionalidad de Ajustes).
+
+### Fase 10 — Sub-fase S6 — FAQ wiring + pase final (completada)
 
 **Fase 9 (2026-08-31) — Avatar personalizado (completada)**

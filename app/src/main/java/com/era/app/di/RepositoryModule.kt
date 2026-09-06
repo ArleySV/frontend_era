@@ -14,6 +14,8 @@ import com.era.app.repository.UserRepository
 import com.era.app.repository.ProgresoRepository
 import com.era.app.repository.FaqRepository
 import com.era.app.repository.FeedbackRepository
+import com.era.app.repository.PreferenciasRepository
+import com.era.app.repository.DataStorePreferenciasRepository
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -51,4 +53,8 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindAvatarRepository(impl: RemoteAvatarRepository): AvatarRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindPreferenciasRepository(impl: DataStorePreferenciasRepository): PreferenciasRepository
 }

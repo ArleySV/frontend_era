@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -19,8 +20,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.era.app.ui.theme.ColorSettingsBackBg
-import com.era.app.ui.theme.ColorSettingsBackIcon
 import com.era.app.ui.theme.ColorSettingsHeaderBg
 import com.era.app.ui.theme.ColorTextWhite
 
@@ -44,12 +43,12 @@ fun SettingsHeader(
                 .padding(start = 24.dp, top = 24.dp)
                 .size(64.dp)
                 .clip(CircleShape)
-                .background(ColorSettingsBackBg),
+                .background(MaterialTheme.colorScheme.surface),
         ) {
             Icon(
                 imageVector = iconoVolver,
                 contentDescription = descripcionVolver,
-                tint = ColorSettingsBackIcon,
+                tint = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.size(24.dp),
             )
         }
