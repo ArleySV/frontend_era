@@ -4,6 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import com.era.app.data.model.NivelConProgreso
 import com.era.app.repository.ProgresoRepository
 import com.era.app.repository.Resultado
+import com.era.app.utils.AudioService
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -27,12 +28,14 @@ class JuegoViewModelTest {
 
     private val dispatcher = StandardTestDispatcher()
     private lateinit var repo: FakeProgresoRepository
+    private lateinit var audio: AudioService
     private lateinit var vm: JuegoViewModel
 
     @Before
     fun setUp() {
         Dispatchers.setMain(dispatcher)
         repo = FakeProgresoRepository()
+        audio = FakeAudioService()
     }
 
     @After
@@ -41,7 +44,15 @@ class JuegoViewModelTest {
     }
 
     private fun crearVm(orden: Int): JuegoViewModel =
-        JuegoViewModel(repo, SavedStateHandle(mapOf("nivelOrden" to orden)))
+        JuegoViewModel(repo, audio, SavedStateHandle(mapOf("nivelOrden" to orden)))
+
+    private class FakeAudioService : AudioService {
+        override fun setSesionActiva(activa: Boolean) {}
+        override fun setAppEnPrimerPlano(enPrimerPlano: Boolean) {}
+        override fun reproducirSfxCorrecta() {}
+        override fun reproducirSfxIncorrecta() {}
+        override fun liberar() {}
+    }
 
     @Test
     fun `carga el nivel del repo y arranca JUGANDO con 15 segundos`() = runTest {

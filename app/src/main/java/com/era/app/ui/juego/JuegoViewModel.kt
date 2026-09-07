@@ -4,6 +4,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.era.app.repository.ProgresoRepository
+import com.era.app.utils.AudioService
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import kotlinx.coroutines.Job
@@ -23,6 +24,7 @@ import kotlin.random.Random
 @HiltViewModel
 class JuegoViewModel @Inject constructor(
     private val progresoRepository: ProgresoRepository,
+    private val audioService: AudioService,
     savedStateHandle: SavedStateHandle,
 ) : ViewModel() {
 
@@ -145,6 +147,7 @@ class JuegoViewModel @Inject constructor(
 
     private fun resolver(exito: Boolean) {
         cronometroJob?.cancel()
+        if (exito) audioService.reproducirSfxCorrecta() else audioService.reproducirSfxIncorrecta()
         viewModelScope.launch {
             progresoRepository.registrarResultado(nivelOrden, exito)
             val mensaje = if (exito) {

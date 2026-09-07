@@ -16,6 +16,8 @@ import com.era.app.repository.FaqRepository
 import com.era.app.repository.FeedbackRepository
 import com.era.app.repository.PreferenciasRepository
 import com.era.app.repository.DataStorePreferenciasRepository
+import com.era.app.utils.AudioService
+import com.era.app.utils.EraAudioService
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -57,4 +59,8 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindPreferenciasRepository(impl: DataStorePreferenciasRepository): PreferenciasRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindAudioService(impl: EraAudioService): AudioService
 }

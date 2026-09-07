@@ -15,11 +15,19 @@ import kotlinx.coroutines.flow.launchIn
 import javax.inject.Inject
 import javax.inject.Singleton
 
+interface AudioService {
+    fun setSesionActiva(activa: Boolean)
+    fun setAppEnPrimerPlano(enPrimerPlano: Boolean)
+    fun reproducirSfxCorrecta()
+    fun reproducirSfxIncorrecta()
+    fun liberar()
+}
+
 @Singleton
-class AudioService @Inject constructor(
+class EraAudioService @Inject constructor(
     @ApplicationContext private val context: Context,
     private val preferenciasRepository: PreferenciasRepository,
-) {
+) : AudioService {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main)
 
     private var bgmPlayer: MediaPlayer? = null
@@ -61,12 +69,12 @@ class AudioService @Inject constructor(
         }.launchIn(scope)
     }
 
-    fun setSesionActiva(activa: Boolean) {
+    override fun setSesionActiva(activa: Boolean) {
         sesionActiva = activa
         actualizarEstadoBgm()
     }
 
-    fun setAppEnPrimerPlano(enPrimerPlano: Boolean) {
+    override fun setAppEnPrimerPlano(enPrimerPlano: Boolean) {
         appEnPrimerPlano = enPrimerPlano
         actualizarEstadoBgm()
     }
@@ -101,19 +109,19 @@ class AudioService @Inject constructor(
         }
     }
 
-    fun reproducirSfxCorrecta() {
+    override fun reproducirSfxCorrecta() {
         if (efectosHabilitados) {
             soundPool?.play(sfxCorrectaId, 1f, 1f, 1, 0, 1f)
         }
     }
 
-    fun reproducirSfxIncorrecta() {
+    override fun reproducirSfxIncorrecta() {
         if (efectosHabilitados) {
             soundPool?.play(sfxIncorrectaId, 1f, 1f, 1, 0, 1f)
         }
     }
 
-    fun liberar() {
+    override fun liberar() {
         bgmPlayer?.stop()
         bgmPlayer?.release()
         bgmPlayer = null
