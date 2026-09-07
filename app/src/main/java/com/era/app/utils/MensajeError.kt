@@ -24,7 +24,7 @@ fun EraError.mensajeUsuario(): String = when (this) {
 
 fun mensajeCampo(campo: CampoRegistro): String = when (campo) {
     CampoRegistro.NOMBRE_MENOR -> "Ingresa el nombre del menor"
-    CampoRegistro.FECHA_NACIMIENTO -> "Fecha inválida. La edad debe ser entre 7 y 11 años"
+    CampoRegistro.FECHA_NACIMIENTO -> "La edad mínima permitida es 7 años"
     CampoRegistro.NOMBRE_ACUDIENTE -> "Ingresa el nombre del acudiente"
     CampoRegistro.CEDULA_ACUDIENTE -> "Solo números, máximo 15 dígitos"
     CampoRegistro.CORREO -> "Ingresa un correo válido"

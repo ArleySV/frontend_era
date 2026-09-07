@@ -144,26 +144,24 @@ class RegistroViewModelTest {
     }
 
     @Test
-    fun `edad frontera siete y once pasan seis y doce fallan`() = runTest(dispatcher.scheduler) {
+    fun `edad frontera siete y superior pasan seis falla`() = runTest(dispatcher.scheduler) {
         val eventos = mutableListOf<RegistroEvento>()
         val colector = launch { vm.eventos.collect { eventos += it } }
         vm.onNombreMenorChange("Ana")
         vm.onNombreAcudienteChange("María Pérez")
         vm.onCedulaAcudienteChange("123456789")
 
-        listOf(7, 11).forEach { anios ->
+        listOf(7, 11, 12, 18, 40).forEach { anios ->
             vm.onFechaNacimientoChange(fechaConEdad(anios))
             vm.continuarPaso1()
         }
         advanceUntilIdle()
-        assertEquals(2, eventos.size)
+        assertEquals(5, eventos.size)
 
-        listOf(6, 12).forEach { anios ->
-            vm.onFechaNacimientoChange(fechaConEdad(anios))
-            vm.continuarPaso1()
-        }
+        vm.onFechaNacimientoChange(fechaConEdad(6))
+        vm.continuarPaso1()
         advanceUntilIdle()
-        assertEquals(2, eventos.size)
+        assertEquals(5, eventos.size)
         assertTrue(CampoRegistro.FECHA_NACIMIENTO in vm.uiState.value.errores)
         colector.cancel()
     }

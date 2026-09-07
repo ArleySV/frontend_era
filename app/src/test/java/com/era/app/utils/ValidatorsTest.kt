@@ -112,15 +112,17 @@ class ValidatorsTest {
     }
 
     @Test
-    fun `fecha display edades frontera siete y once pasan`() {
+    fun `fecha display edades frontera siete y superior pasan`() {
         assertNotNull(Validators.parseFechaNacimientoDesdeDisplay(hoy.minusYears(7).format(display), hoy))
         assertNotNull(Validators.parseFechaNacimientoDesdeDisplay(hoy.minusYears(11).format(display), hoy))
+        assertNotNull(Validators.parseFechaNacimientoDesdeDisplay(hoy.minusYears(12).format(display), hoy))
+        assertNotNull(Validators.parseFechaNacimientoDesdeDisplay(hoy.minusYears(18).format(display), hoy))
+        assertNotNull(Validators.parseFechaNacimientoDesdeDisplay(hoy.minusYears(40).format(display), hoy))
     }
 
     @Test
-    fun `fecha display seis doce futura formato o dia inexistente falla`() {
+    fun `fecha display seis futura formato o dia inexistente falla`() {
         assertNull(Validators.parseFechaNacimientoDesdeDisplay(hoy.minusYears(6).format(display), hoy))
-        assertNull(Validators.parseFechaNacimientoDesdeDisplay(hoy.minusYears(12).format(display), hoy))
         assertNull(Validators.parseFechaNacimientoDesdeDisplay(hoy.plusDays(1).format(display), hoy))
         assertNull(Validators.parseFechaNacimientoDesdeDisplay("31/02/2016", hoy))
         assertNull(Validators.parseFechaNacimientoDesdeDisplay("10-05-2016", hoy))

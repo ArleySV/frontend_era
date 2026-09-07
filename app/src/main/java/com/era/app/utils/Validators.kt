@@ -14,7 +14,6 @@ object Validators {
     const val OTP_LENGTH = 6
     const val CEDULA_UX_MAX_DIGITOS = 15
     const val EDAD_MINIMA = 7
-    const val EDAD_MAXIMA = 11
 
     private val EMAIL_REGEX = Regex("^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$")
     private val CEDULA_REGEX = Regex("^[A-Za-z0-9]{6,20}$")
@@ -57,7 +56,7 @@ object Validators {
         }
         if (!fecha.isBefore(hoy)) return null
         val edad = Period.between(fecha, hoy).years
-        return if (edad in EDAD_MINIMA..EDAD_MAXIMA) fecha else null
+        return if (edad >= EDAD_MINIMA) fecha else null
     }
 
     fun formatearFechaISO(iso: String): String? =

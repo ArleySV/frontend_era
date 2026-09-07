@@ -13,6 +13,8 @@ del `CLAUDE.md` del backend (`BACKEND_ERA`).
 educativa para niños de básica primaria (**7 a 11 años**), compatible desde
 **Android 8.0**, con mediación parental en el registro.
 
+> **Regla de registro:** El registro permite usuarios de 7 años en adelante, sin límite máximo de edad. Esto modifica únicamente la edad permitida para el registro y NO cambia el público objetivo pedagógico de la aplicación (7–11 años).
+
 Este repositorio es **solo el cliente Android** (Kotlin, MVVM). Consume vía REST el
 backend `BACKEND_ERA` (Ktor + MySQL, ya completo y verificado: 16 endpoints en 6
 grupos funcionales). **El frontend no reimplementa lógica de servidor** y **el backend

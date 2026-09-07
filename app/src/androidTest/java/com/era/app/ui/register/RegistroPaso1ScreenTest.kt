@@ -52,7 +52,7 @@ class RegistroPaso1ScreenTest {
                     nombreMenorError = "Ingresa el nombre del menor",
                     fechaNacimiento = "",
                     onFechaNacimientoChange = {},
-                    fechaNacimientoError = "Fecha inválida. La edad debe ser entre 7 y 11 años",
+                    fechaNacimientoError = "La edad mínima permitida es 7 años",
                     nombreAcudiente = "",
                     onNombreAcudienteChange = {},
                     nombreAcudienteError = "Ingresa el nombre del acudiente",
