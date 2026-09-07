@@ -35,7 +35,9 @@ lógica de cliente. Ver la matriz completa en `app/CLAUDE.md` §9.
 | DI | Hilt |
 | Red | Retrofit 2.12 + OkHttp 4.12 (+ interceptor JWT automático) |
 | Serialización | kotlinx.serialization (mismo serializador que el backend) |
-| Persistencia local | Room 2.8 (progreso, niveles, ajustes, sesión cacheada) |
+| Persistencia local | Room 2.8 (progreso, niveles, sesión cacheada) |
+| Preferencias | Jetpack DataStore 1.1 (ajustes: sonido, música, tema, escala de texto) |
+| Audio | MediaPlayer (BGM en loop) + SoundPool (efectos de sonido) |
 | Seguridad | Android Keystore / `EncryptedSharedPreferences` para el JWT |
 | Navegación | Navigation Compose 2.9 |
 | Imágenes | Coil 3 |
@@ -48,15 +50,16 @@ Las decisiones completas (qué se eligió, por qué y qué se descartó) están 
 
 ```
 com.era.app/
-  data/        ← Room (entities, DAOs, database) — pendiente (Fase 7)
+  data/        ← Room (entities, DAOs, EraDatabase) + modelos locales
   remote/      ← Retrofit: API interfaces + DTOs (mismos nombres que el backend)
     api/       ← AuthApi, UsersApi, ProgressApi, FeedbackApi, AvatarApi
     dto/       ← auth, user, progress, feedback, common
     JwtInterceptor.kt
-  repository/  ← orquesta Room + Remote — pendiente
-  ui/          ← theme implementado; pantallas por módulo — pendiente
-  di/          ← NetworkModule (Hilt)
-  utils/       ← TokenManager (JWT cifrado); validators — pendiente
+  repository/  ← orquesta Room + Remote + DataStore (preferencias)
+  ui/          ← theme + pantallas por módulo (registro, login, home, niveles,
+                 juego, ajustes, faq, perfil, recuperación, splash)
+  di/          ← NetworkModule, RepositoryModule, DatabaseModule, DataStoreModule (Hilt)
+  utils/       ← TokenManager (JWT cifrado), Validators, ErrorMapper, AudioService
 ```
 
 ## Estado actual
@@ -214,6 +217,23 @@ Implementado hasta ahora:
    `assembleDebug`, `assembleDebugAndroidTest` y `testDebugUnitTest` BUILD SUCCESSFUL
    (`compileDebugUnitTestKotlin` ✅; `testDebugUnitTest` runner tiene timeout en
    entorno CI pero el código es correcto).
+
+- **Fase 10 (S5) — Ajustes (2026-09-06):** `AjustesScreen` + `AjustesViewModel` con
+   **Jetpack DataStore** (`PreferenciasRepository`): efectos de sonido, música, modo
+   oscuro y escala de texto (0.9/1.0/1.15) aplicados globalmente vía
+   `ERATheme(darkTheme, textScale)`. 6 filas operativas (incl. sincronización manual
+   y enlace a Eliminar cuenta). `SettingsSwitchRow` + iconos nuevos en `EraIcons.kt`.
+   **243 tests verdes.**
+
+- **Fase 10 (S6) — FAQ wiring (2026-09-06):** `FaqScreen` (Fase 8) enrutada desde el
+   drawer (D-72). Cero cambios funcionales.
+
+- **Fase 10 (S7) — Audio: BGM + SFX (2026-09-06):** `AudioService`/`EraAudioService`
+   (MediaPlayer para BGM en loop + SoundPool para SFX), assets en `res/raw/`
+   (`bgm_era_principal.mp3`, `sfx_correcta.mp3`, `sfx_incorrecta.mp3`). BGM
+   condicionada a sesión activa + toggle de música + app en primer plano; SFX en
+   `JuegoViewModel` al resolver (correcta/incorrecta). Integración de ciclo de vida
+   en `MainActivity` (foreground, liberación, sondeo de sesión).
 
 ## Compilar y ejecutar
 

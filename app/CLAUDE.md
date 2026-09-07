@@ -830,8 +830,25 @@ Plan vinculante: `docs/fase-10-pantallas-transversales-analisis.md` (§6.6, D-70
 - **Iconografía:** `EraIcons.kt` ampliado con `VolumeUp`, `MusicNote`, `DarkMode`, `TextFields`, `Sync`, `Delete`, `ChevronRight`.
 - **Navegación:** Ruta `EraRoutes.AJUSTES = "ajustes"` añadida y item habilitado en el Drawer de `EraNavHost.kt`.
 - **Tests:** `AjustesViewModelTest` (5 unitarios verdes) y `FakePreferenciasRepository`. **Suite unitaria 243 verdes.**
-- **Pendiente:** Implementar pistas de audio reales para efectos de sonido y música de fondo (funcionalidad de Ajustes).
+- **Audio implementado (2026-09-06):** ver sub-fase S7.
 
-### Fase 10 — Sub-fase S6 — FAQ wiring + pase final (completada)
+### Fase 10 — Sub-fase S6 — FAQ wiring + pase final (2026-09-06, completada)
 
-**Fase 9 (2026-08-31) — Avatar personalizado (completada)**
+Plan vinculante: `docs/fase-10-pantallas-transversales-analisis.md` (§6.7, D-72).
+
+- **Wiring:** `FaqScreen` (Fase 8) enrutada desde el drawer — item "FAQ" (`EraIcons.Help`)
+  en `EraNavHost.kt` → `navController.navigate(EraRoutes.FAQ)`. Cero cambios funcionales.
+- **Verificación:** "atrás" desde FAQ vuelve al Home; builds en verde.
+
+### Fase 10 — Sub-fase S7 — Audio: BGM + SFX (2026-09-06, completada)
+
+- **Servicio:** `utils/AudioService.kt` — interfaz `AudioService` + `EraAudioService`
+  (@Singleton, Hilt, binding en `RepositoryModule`). BGM con `MediaPlayer` (loop,
+  volumen 0.4) y SFX con `SoundPool` (maxStreams 5, `USAGE_GAME`).
+- **Assets:** `res/raw/bgm_era_principal.mp3`, `sfx_correcta.mp3`, `sfx_incorrecta.mp3`.
+- **Reglas:** BGM solo si (sesión activa && música habilitada && app en primer plano);
+  SFX respeta el toggle de efectos. Preferencias observadas vía `PreferenciasRepository`
+  (DataStore, S5). `MainActivity` reporta foreground (`onStart`/`onStop`), libera en
+  `onDestroy` si `isFinishing`, y sondea `sesionRepository.tieneToken()` cada 2 s.
+- **Juego:** `JuegoViewModel.resolver()` reproduce `sfx_correcta`/`sfx_incorrecta`.
+- **Tests:** `FakeAudioService` en `JuegoViewModelTest` (10 unitarios verdes).
