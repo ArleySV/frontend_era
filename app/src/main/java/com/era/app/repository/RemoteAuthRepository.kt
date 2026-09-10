@@ -50,6 +50,10 @@ class RemoteAuthRepository @Inject constructor(
     override suspend fun confirmPasswordReset(request: PasswordResetConfirmRequest): Resultado<Unit> =
         llamar { api.confirmPasswordReset(request) }
 
+    // Wrapper común (patrón del proyecto, replicado en RemoteUser/Avatar/Feedback):
+    // envuelve la llamada Retrofit en Resultado, mapeando HttpException/IOException
+    // a EraError vía ErrorMapper. CancellationException se RE-LANZA: cancelar una
+    // corrutina nunca debe convertirse en un Fallo de negocio.
     private suspend fun <T> llamar(bloque: suspend () -> T): Resultado<T> =
         try {
             Resultado.Exito(bloque())

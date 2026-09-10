@@ -1,5 +1,10 @@
 package com.era.app.utils
 
+/**
+ * Jerarquía de errores de dominio de la app, mapeada 1:1 desde los códigos del
+ * backend por [ErrorMapper] (CLAUDE.md §7). Los mensajes al usuario se resuelven
+ * en `MensajeError.kt` — aquí solo vive la semántica, no el texto.
+ */
 sealed class EraError {
     data class Validacion(val detalles: List<String>) : EraError()
     data object CorreoRegistrado : EraError()

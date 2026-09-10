@@ -11,6 +11,11 @@ import com.era.app.remote.dto.auth.ResendOtpRequest
 import com.era.app.remote.dto.auth.VerifyEmailRequest
 import com.era.app.remote.dto.common.MessageResponse
 
+/**
+ * Contrato de autenticación (grupo A/B/C/F del backend, CLAUDE.md §7):
+ * registro + verificación OTP, login, logout y recuperación de contraseña.
+ * Implementación Retrofit: [RemoteAuthRepository].
+ */
 interface AuthRepository {
     suspend fun register(request: RegisterRequest): Resultado<Unit>
     suspend fun verifyEmail(request: VerifyEmailRequest): Resultado<Unit>

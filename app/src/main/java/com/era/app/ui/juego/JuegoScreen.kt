@@ -64,6 +64,9 @@ import com.era.app.ui.theme.ColorVerdeClaro
 import com.era.app.ui.theme.ERATheme
 import java.util.Locale
 
+// Pantalla del quiz (Fase 10 S4): cabecera con cronómetro + cuerpo de opciones,
+// y tres overlays según la fase (RESULTADO, MENÚ, PAUSA). El estado vive en
+// JuegoViewModel; aquí solo hay UI declarativa.
 @Composable
 fun JuegoScreen(
     uiState: JuegoUiState,
@@ -120,6 +123,7 @@ fun JuegoScreen(
     }
 }
 
+// ---------- Cabecera: nivel, cronómetro circular y botón menú ----------
 @Composable
 private fun CabeceraQuiz(
     orden: Int,
@@ -207,6 +211,7 @@ private fun CronometroCircular(segundos: Int) {
     }
 }
 
+// ---------- Cuerpo: imagen del nivel, enunciado y opciones ----------
 @Composable
 private fun CuerpoQuiz(
     uiState: JuegoUiState,
@@ -308,6 +313,7 @@ private fun OpcionRespuesta(
     }
 }
 
+// ---------- Overlay resultado: frase aleatoria, sin revelar la respuesta correcta ----------
 @Composable
 private fun ResultadoSheet(correcto: Boolean, mensaje: String) {
     Box(
@@ -352,6 +358,7 @@ private fun ResultadoSheet(correcto: Boolean, mensaje: String) {
     }
 }
 
+// ---------- Overlay menú: continuar / reiniciar / salir (cronómetro sigue corriendo, CA1) ----------
 @Composable
 private fun OverlayMenuNivel(
     orden: Int,
@@ -415,6 +422,7 @@ private fun BotonMenu(
     }
 }
 
+// ---------- Overlay pausa (2 fallos seguidos, CA3): "Estírate y respira" + dato curioso ----------
 @Composable
 private fun OverlayPausa(segundos: Int, fraseSabia: String) {
     Box(
@@ -474,6 +482,7 @@ private fun OverlayPausa(segundos: Int, fraseSabia: String) {
     }
 }
 
+// Mapeo nivel → drawable (img_study1..20 en drawable-nodpi; assets de S3)
 fun imagenNivel(orden: Int): Int = when (orden) {
     1 -> R.drawable.img_study1
     2 -> R.drawable.img_study2

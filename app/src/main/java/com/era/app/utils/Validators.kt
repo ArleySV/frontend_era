@@ -6,6 +6,16 @@ import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeParseException
 import java.time.format.ResolverStyle
 
+/**
+ * Validadores de cliente puros (sin Android): registro, login y recuperación.
+ *
+ * Regla de edad (2026-09): el registro admite de [EDAD_MINIMA] años EN ADELANTE,
+ * sin límite máximo. Esto NO cambia el público objetivo pedagógico (7–11 años);
+ * ver nota en README.md / CLAUDE.md §1.
+ *
+ * Las fechas usan [ResolverStyle.STRICT] con formato `dd/MM/uuuu` para rechazar
+ * fechas imposibles (31/02) en vez de "repararlas" silenciosamente.
+ */
 object Validators {
 
     const val USERNAME_MIN_LENGTH = 3
@@ -32,6 +42,8 @@ object Validators {
     fun isValidCedula(value: String): Boolean =
         CEDULA_REGEX.matches(value)
 
+    // Restricción UX intencional (Fase 1): en la UI la cédula se limita a
+    // 15 dígitos numéricos, aunque el backend acepta 6–20 alfanuméricos.
     fun isValidCedulaUx(value: String): Boolean =
         value.isNotEmpty() &&
             value.length <= CEDULA_UX_MAX_DIGITOS &&

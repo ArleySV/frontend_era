@@ -3,6 +3,13 @@ package com.era.app.utils
 import com.era.app.remote.dto.common.ErrorResponse
 import java.io.IOException
 
+/**
+ * Error-mapper central (D-02, CLAUDE.md §7): traduce respuestas HTTP y excepciones
+ * de red a la jerarquía de dominio [EraError].
+ *
+ * Regla de oro: se mapea SIEMPRE por el campo `error` del body, NUNCA por el
+ * mensaje — los textos del backend son deliberadamente genéricos (anti-enumeración).
+ */
 object ErrorMapper {
 
     fun desdeHttp(status: Int, body: ErrorResponse?): EraError {
@@ -31,6 +38,8 @@ object ErrorMapper {
         }
     }
 
+    // IOException (sin host, timeout, DNS...) es el único caso "sin conexión";
+    // el resto se reporta como desconocido para no enmascarar bugs.
     fun desdeThrowable(t: Throwable): EraError = when (t) {
         is IOException -> EraError.ErrorConexion
         else -> EraError.Desconocido(null)

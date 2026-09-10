@@ -63,6 +63,9 @@ import com.era.app.ui.theme.ColorError
 import com.era.app.ui.theme.ColorPrimary
 import kotlinx.coroutines.launch
 
+// Grafo de navegación raíz. startDestination = SPLASH (D-65): decide por token
+// local si va a HOME o LOGIN. El ModalNavigationDrawer envuelve SOLO el Home
+// (D-66); el diálogo de cierre de sesión vive aquí (patrón heredado de Fase 4).
 @Composable
 fun EraNavHost(
     navController: NavHostController,
@@ -99,6 +102,7 @@ fun EraNavHost(
             )
         }
 
+        // ---------- HOME: drawer + cierre de sesión ----------
         composable(EraRoutes.HOME) {
             val vm: HomeViewModel = hiltViewModel()
             val uiState by vm.uiState.collectAsState()
@@ -289,7 +293,8 @@ fun EraNavHost(
             route = EraRoutes.REGISTRO,
             startDestination = EraRoutes.REGISTRO_PASO1,
         ) {
-            composable(EraRoutes.REGISTRO_PASO1) {
+            // ---------- Registro (3 pasos; OTP integrado en paso 3) ----------
+        composable(EraRoutes.REGISTRO_PASO1) {
                 val parentEntry = remember(it) {
                     navController.getBackStackEntry(EraRoutes.REGISTRO)
                 }
@@ -346,7 +351,8 @@ fun EraNavHost(
             route = EraRoutes.RECUPERACION,
             startDestination = EraRoutes.RECUPERACION_PASO1,
         ) {
-            composable(EraRoutes.RECUPERACION_PASO1) {
+            // ---------- Recuperación de contraseña (3 pasos; ViewModel compartido, D-38) ----------
+        composable(EraRoutes.RECUPERACION_PASO1) {
                 val parentEntry = remember(it) {
                     navController.getBackStackEntry(EraRoutes.RECUPERACION)
                 }
@@ -407,6 +413,7 @@ fun EraNavHost(
     }
 }
 
+// Diálogo de cierre de sesión (D-35): no descartable mientras confirma; anti doble-tap.
 @Composable
 private fun DialogoCierreSesion(
     cerrando: Boolean,

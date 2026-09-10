@@ -13,11 +13,22 @@ import java.io.IOException
 import javax.inject.Inject
 import javax.inject.Singleton
 
+/**
+ * Implementación de [PreferenciasRepository] con Jetpack DataStore (D-70a, Fase 10 S5).
+ *
+ * DataStore (no cifrado) se usa para preferencias de Ajustes porque es observable
+ * (los [Flow] reaccionan solos al cambiar un switch) y asíncrono; el cifrado se
+ * reserva exclusivamente al JWT (ver [com.era.app.utils.TokenManager]).
+ *
+ * Ante un [IOException] de lectura (archivo corrupto) se emiten preferencias
+ * vacías → los valores por defecto, en vez de crashear la app.
+ */
 @Singleton
 class DataStorePreferenciasRepository @Inject constructor(
     private val dataStore: DataStore<Preferences>
 ) : PreferenciasRepository {
 
+    // Defaults: modoOscuro=false, escalaTexto=1.0, efectosSonido/musicaFondo=true.
     private object PreferencesKeys {
         val MODO_OSCURO = booleanPreferencesKey("modo_oscuro")
         val ESCALA_TEXTO = floatPreferencesKey("escala_texto")

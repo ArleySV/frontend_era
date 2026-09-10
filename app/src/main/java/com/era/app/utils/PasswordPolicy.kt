@@ -10,6 +10,14 @@ data class CriteriosContrasena(
     val sinDatosPersonales: Boolean,
 )
 
+/**
+ * Política de contraseñas de registro (REQ-FUN-01 V6; espejo del backend).
+ *
+ * Reglas: ≥8 y ≤72 caracteres, al menos una mayúscula, una minúscula, un número
+ * y un símbolo; no puede ser igual al nombre de usuario ni contener tokens
+ * (≥3 letras) del nombre del menor. La validación de cliente NO reemplaza la
+ * del servidor (CLAUDE.md §4 regla 8): ambas se aplican.
+ */
 object PasswordPolicy {
 
     const val MIN_LENGTH = 8
@@ -20,6 +28,8 @@ object PasswordPolicy {
         nombreUsuario: String,
         nombreMenor: String
     ): CriteriosContrasena {
+        // Solo tokens de 3+ letras del nombre cuentan como "dato personal":
+        // evita falsos positivos con monosílabos ("Li", "Yo").
         val tokensDelNombre = nombreMenor
             .trim()
             .split(Regex("\\s+"))

@@ -15,6 +15,17 @@ import kotlinx.coroutines.flow.launchIn
 import javax.inject.Inject
 import javax.inject.Singleton
 
+/**
+ * Servicio de audio de la app (Fase 10 — S7).
+ *
+ * BGM (música de fondo) con [MediaPlayer] en loop; SFX (respuesta correcta/
+ * incorrecta) con [SoundPool] de baja latencia. Assets en `res/raw/`.
+ *
+ * El BGM suena SOLO cuando se cumplen las tres condiciones: sesión activa,
+ * toggle "Música" habilitado en Ajustes y app en primer plano. Los SFX respetan
+ * el toggle "Efectos de sonido". Ambas preferencias se observan vía
+ * [PreferenciasRepository] (DataStore).
+ */
 interface AudioService {
     fun setSesionActiva(activa: Boolean)
     fun setAppEnPrimerPlano(enPrimerPlano: Boolean)
@@ -23,6 +34,11 @@ interface AudioService {
     fun liberar()
 }
 
+/**
+ * Implementación singleton inyectada por Hilt (`RepositoryModule`).
+ * `MainActivity` le reporta el ciclo de vida (foreground en onStart/onStop,
+ * liberación en onDestroy) y el estado de sesión; `JuegoViewModel` dispara los SFX.
+ */
 @Singleton
 class EraAudioService @Inject constructor(
     @ApplicationContext private val context: Context,
