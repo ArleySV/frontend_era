@@ -249,7 +249,7 @@ gradlew.bat assembleDebug
 ```
 
 > **Configuración:** `NetworkModule.BASE_URL` apunta al backend local de
-> `BACKEND_ERA` (`http://192.168.20.64:8080/api/v1/`, host en la LAN).
+> `BACKEND_ERA` (`http://192.168.0.101:8080/api/v1/`, host en la LAN).
 
 OTP de desarrollo del backend: código fijo `123456` (verificar correo y pasos 2/3
 de recuperación de contraseña).

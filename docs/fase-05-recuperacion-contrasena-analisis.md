@@ -86,7 +86,7 @@
 | `EraRoutes` y patrón de grafo con `hiltViewModel(parentEntry)` (Registro Fase 1) | `ui/navigation/EraRoutes.kt`, `ui/navigation/EraNavHost.kt:79-134` | ✅ Grafo paralelo para recuperación (D-38) |
 | Snackbar post-flujo vía `savedStateHandle["registro_exitoso"]` (D-14) | `ui/navigation/EraNavHost.kt:124-131`, `ui/login/LoginScreen.kt:236-239` | ✅ Réplica con `"recuperacion_exitosa"` (D-44) |
 | Fakes de `AuthRepository` en tests | `test/…/ui/register/RegistroViewModelTest.kt:534`, `test/…/ui/login/LoginViewModelTest.kt:181`, `test/…/ui/login/HomePlaceholderViewModelTest.kt:192` | ⚠️ **Compilan-break**: al añadir 3 métodos deben añadir 3 `override` stub (ver §7.1) |
-| SSL/BASE_URL dev `http://192.168.20.64:8080/api/v1/`, `JwtInterceptor`, `NetworkModule`, `RepositoryModule` (@Binds `AuthRepository`→`RemoteAuthRepository`) | `remote/…`, `di/…` | ✅ Sin cambios |
+| SSL/BASE_URL dev `http://192.168.0.101:8080/api/v1/`, `JwtInterceptor`, `NetworkModule`, `RepositoryModule` (@Binds `AuthRepository`→`RemoteAuthRepository`) | `remote/…`, `di/…` | ✅ Sin cambios |
 
 ## 4. Contrato exacto consumido (fuente: modulo-c-analisis.md + README)
 

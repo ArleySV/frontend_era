@@ -23,7 +23,7 @@ import javax.inject.Singleton
 @InstallIn(SingletonComponent::class)
 object NetworkModule {
 
-    private const val BASE_URL = "http://192.168.0.102:8080/api/v1/"
+    private const val BASE_URL = "http://192.168.0.101:8080/api/v1/"
     private const val CONNECT_TIMEOUT = 15L
     private const val READ_TIMEOUT = 15L
     private const val WRITE_TIMEOUT = 15L
@@ -48,7 +48,7 @@ object NetworkModule {
 
         if (com.era.app.BuildConfig.DEBUG) {
             val logging = HttpLoggingInterceptor().apply {
-                level = HttpLoggingInterceptor.Level.BODY
+                level = HttpLoggingInterceptor.Level.BASIC
             }
             builder.addInterceptor(logging)
         }
