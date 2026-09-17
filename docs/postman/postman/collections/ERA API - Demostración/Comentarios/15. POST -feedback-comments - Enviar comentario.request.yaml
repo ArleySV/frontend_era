@@ -1,0 +1,26 @@
+$kind: http-request
+name: 15. POST /feedback/comments - Enviar comentario
+description: Envía un comentario/sugerencia. Máximo 2000 caracteres.
+url: "{{baseUrl}}/feedback/comments"
+method: POST
+headers:
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "contenido": "Este es un comentario de prueba para la demostración de la API ERA"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Comentario -> 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Mensaje de éxito", function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.message).to.include("enviado");
+      });
+    language: text/javascript
+order: 1000

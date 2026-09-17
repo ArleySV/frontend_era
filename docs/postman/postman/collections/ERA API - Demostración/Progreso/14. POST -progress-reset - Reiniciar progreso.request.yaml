@@ -1,0 +1,22 @@
+$kind: http-request
+name: 14. POST /progress/reset - Reiniciar progreso
+description: Reinicia el progreso del usuario con reverificación de contraseña.
+url: "{{baseUrl}}/progress/reset"
+method: POST
+headers:
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "contrasena": "{{password}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Reset -> 200", function () {
+          pm.response.to.have.status(200);
+      });
+    language: text/javascript
+order: 3000

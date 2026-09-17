@@ -1,0 +1,14 @@
+name: ERA Local
+values:
+  - key: baseUrl
+    value: 'http://127.0.0.1:8080/api/v1'
+  - key: token
+    value: ''
+  - key: correo
+    value: sofia.restrepo@demo.com
+  - key: usuario
+    value: sofia_restrepo
+  - key: password
+    value: M1Sup3r#Segura!
+  - key: resetToken
+    value: ''

@@ -1,0 +1,19 @@
+$kind: http-request
+description: Cierra sesión. El backend es stateless; el cliente borra el token.
+url: "{{baseUrl}}/auth/logout"
+method: POST
+headers:
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Logout -> 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Mensaje de cierre", function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.message).to.include("cerrada");
+      });
+    language: text/javascript
+order: 5000

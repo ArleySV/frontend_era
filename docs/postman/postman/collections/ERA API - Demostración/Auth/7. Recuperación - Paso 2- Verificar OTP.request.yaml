@@ -1,0 +1,27 @@
+$kind: http-request
+name: "7. Recuperación - Paso 2: Verificar OTP"
+description: Verifica el OTP y obtiene el resetToken.
+url: "{{baseUrl}}/auth/password-reset/verify"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "correo": "{{correo}}",
+      "codigo": "123456"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Verificación OTP -> 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("ResetToken recibido", function () {
+          var jsonData = pm.response.json();
+          pm.expect(typeof jsonData.resetToken).to.equal('string');
+          pm.environment.set("resetToken", jsonData.resetToken);
+      });
+    language: text/javascript
+order: 7000

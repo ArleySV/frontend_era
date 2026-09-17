@@ -1,0 +1,4 @@
+# Postman Local View Configuration
+# Collections and environments in postman/ are auto-detected
+workspace:
+  id: 5b3e00c0-70b5-4530-8efd-c22a0f59acb0

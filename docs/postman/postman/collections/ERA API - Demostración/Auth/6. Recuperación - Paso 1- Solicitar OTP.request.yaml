@@ -1,0 +1,21 @@
+$kind: http-request
+name: "6. Recuperación - Paso 1: Solicitar OTP"
+description: Solicita OTP para recuperación. Responde 200 siempre (anti-enumeración).
+url: "{{baseUrl}}/auth/password-reset/request"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "correo": "{{correo}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Solicitud OTP -> 200", function () {
+          pm.response.to.have.status(200);
+      });
+    language: text/javascript
+order: 6000

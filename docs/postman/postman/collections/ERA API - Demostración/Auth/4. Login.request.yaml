@@ -1,0 +1,27 @@
+$kind: http-request
+description: Inicia sesión. Extrae automáticamente el JWT como variable {{token}}.
+url: "{{baseUrl}}/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "usuarioOCorreo": "{{usuario}}",
+      "contrasena": "{{password}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Login -> 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Token recibido", function () {
+          var jsonData = pm.response.json();
+          pm.expect(typeof jsonData.token).to.equal('string');
+          pm.expect(jsonData.token.length).to.be.above(0);
+          pm.environment.set("token", jsonData.token);
+      });
+    language: text/javascript
+order: 4000

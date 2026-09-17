@@ -1,0 +1,16 @@
+$kind: http-request
+name: 16. GET /users/me/avatar - Descargar avatar
+description: Descarga el binario del avatar personalizado. Puede responder 404 si usa preset.
+url: "{{baseUrl}}/users/me/avatar"
+method: GET
+headers:
+  Authorization: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Avatar GET -> 200 o 404", function () {
+          var status = pm.response.code;
+          pm.expect([200, 404]).to.include(status);
+      });
+    language: text/javascript
+order: 1000

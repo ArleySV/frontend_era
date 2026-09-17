@@ -1,0 +1,23 @@
+$kind: http-request
+name: 9. GET /users/me - Perfil
+description: Consulta el perfil del usuario autenticado (5 campos).
+url: "{{baseUrl}}/users/me"
+method: GET
+headers:
+  Authorization: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Perfil -> 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Tiene 5 campos esperados", function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData).to.have.property('nombreMenor');
+          pm.expect(jsonData).to.have.property('fechaNacimiento');
+          pm.expect(jsonData).to.have.property('correo');
+          pm.expect(jsonData).to.have.property('nombreUsuario');
+          pm.expect(jsonData).to.have.property('avatar');
+      });
+    language: text/javascript
+order: 1000

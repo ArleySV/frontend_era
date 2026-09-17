@@ -1,0 +1,27 @@
+$kind: http-request
+name: "8. Recuperación - Paso 3: Confirmar nueva contraseña"
+description: Confirma la nueva contraseña con el resetToken.
+url: "{{baseUrl}}/auth/password-reset/confirm"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "resetToken": "{{resetToken}}",
+      "nuevaContrasena": "M1Sup3r#Segura!",
+      "confirmarContrasena": "M1Sup3r#Segura!"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Confirmación -> 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Mensaje de confirmación", function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.message).to.include("contraseña");
+      });
+    language: text/javascript
+order: 8000

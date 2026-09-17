@@ -1,0 +1,20 @@
+$kind: http-request
+name: 12. GET /progress/sync - Consultar progreso
+description: Obtiene el snapshot autoritativo del progreso del usuario.
+url: "{{baseUrl}}/progress/sync"
+method: GET
+headers:
+  Authorization: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Progreso -> 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Tiene resumen con 20 niveles", function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.resumen).to.have.property('totalNiveles', 20);
+          pm.expect(jsonData).to.have.property('progreso');
+      });
+    language: text/javascript
+order: 1000

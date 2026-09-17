@@ -1,0 +1,58 @@
+$kind: http-request
+name: 13. POST /progress/sync - Sincronizar progreso
+description: Sincroniza el progreso del nivel 5 al servidor.
+url: "{{baseUrl}}/progress/sync"
+method: POST
+headers:
+  Authorization: Bearer {{token}}
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "progreso": [
+        {
+          "orden": 1,
+          "estadoNivel": "completado",
+          "intentosTotales": 3,
+          "intentosFallidosConsecutivos": 0
+        },
+        {
+          "orden": 2,
+          "estadoNivel": "completado",
+          "intentosTotales": 2,
+          "intentosFallidosConsecutivos": 0
+        },
+        {
+          "orden": 3,
+          "estadoNivel": "completado",
+          "intentosTotales": 4,
+          "intentosFallidosConsecutivos": 0
+        },
+        {
+          "orden": 4,
+          "estadoNivel": "completado",
+          "intentosTotales": 1,
+          "intentosFallidosConsecutivos": 0
+        },
+        {
+          "orden": 5,
+          "estadoNivel": "completado",
+          "intentosTotales": 5,
+          "intentosFallidosConsecutivos": 0
+        }
+      ]
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Sync -> 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Resumen muestra niveles completados", function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.resumen.totalNiveles).to.equal(20);
+          pm.expect(jsonData.resumen.nivelesCompletados).to.be.at.least(5);
+      });
+    language: text/javascript
+order: 2000

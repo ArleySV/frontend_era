@@ -1,0 +1,11 @@
+$kind: collection
+description: |-
+  Colección de pruebas API para ERA - Cliente Android
+  Demostración de endpoints: autenticación, perfil, progreso, comentarios, avatar.
+variables:
+  baseUrl: http://127.0.0.1:8080/api/v1
+  token: ""
+  correo: test_era_demo@example.com
+  usuario: test_era_demo
+  password: M1Sup3r#Segura!
+  resetToken: ""

@@ -1,0 +1,19 @@
+$kind: http-request
+name: 17. PUT /users/me/avatar - Subir avatar
+description: Sube un avatar personalizado (multipart/form-data, ≤2MB, jpeg/png/webp). Selecciona un archivo .jpg en Postman. Selecciona 'file' como tipo y adjunta una imagen pequeña.
+url: "{{baseUrl}}/users/me/avatar"
+method: PUT
+headers:
+  Authorization: Bearer {{token}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Upload -> 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Mensaje de avatar", function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.message).to.include("actualizado");
+      });
+    language: text/javascript
+order: 2000

@@ -1,0 +1,24 @@
+$kind: http-request
+description: Reenvía el OTP de verificación al correo registrado.
+url: "{{baseUrl}}/auth/resend-otp"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "correo": "{{correo}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Reenvío OTP -> 200", function () {
+          pm.response.to.have.status(200);
+      });
+      pm.test("Mensaje de reenvío", function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.message).to.include("correo");
+      });
+    language: text/javascript
+order: 3000

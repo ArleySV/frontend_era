@@ -1,0 +1,32 @@
+$kind: http-request
+description: Registra un nuevo usuario menor de edad con acudiente.
+url: "{{baseUrl}}/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "nombreMenor": "Sofia Restrepo",
+      "fechaNacimiento": "2014-08-15",
+      "nombreAcudiente": "Miguel Restrepo",
+      "cedulaAcudiente": "987654321",
+      "correo": "{{correo}}",
+      "nombreUsuario": "{{usuario}}",
+      "avatar": "preset:2",
+      "contrasena": "{{password}}",
+      "confirmarContrasena": "{{password}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Registro -> 201", function () {
+          pm.response.to.have.status(201);
+      });
+      pm.test("OTP enviado", function () {
+          var jsonData = pm.response.json();
+          pm.expect(jsonData.message).to.include("correo");
+      });
+    language: text/javascript
+order: 1000

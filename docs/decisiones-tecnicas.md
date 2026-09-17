@@ -2390,3 +2390,29 @@ y emite `NavegarALogin`; `EraNavHost` navega con `popUpTo(0){inclusive=true}`. C
 toca el progreso ni datos locales. Validado en emulador también con backend apagado.
 
 **Veredicto de cierre:** 138 unitarios + 47 instrumentados en físico ABR-LX3 (2026-08-29).
+
+## 19. Icono de la app — Adaptive Icon con imagen de puzle
+
+- **Elegido:** Imagen PNG rasterizada como foreground del Adaptive Icon
+- **Descartado:** Vector drawable manual de las piezas de puzle (complejidad
+  excesiva para 4 piezas multicolores con interlock y puntos decorativos)
+- **Por que:**
+  - La imagen de puzle es un diseño complejo con 4 colores, formas interlock
+    y detalles (puntos blancos) que serían inviables como vector XML
+  - PNG como foreground es soportado nativamente por Android Adaptive Icons
+  - El fondo teal oscuro de la imagen se replica en la capa background para
+    consistencia visual (el sistema puede recortar según la forma del launcher)
+  - Los fallbacks webp se generan para todas las densidades (mdpi a xxxhdpi)
+    cubriendo dispositivos sin soporte Adaptive Icon
+- **Imagen fuente:** 1254×1254px RGB → redimensionada a 432×432px (foreground)
+  y a 48/72/96/144/192px (fallbacks)
+- **Color background:** #1A6B5C (teal oscuro de la imagen)
+- **Herramienta de generación:** Script Python + Pillow (redondeo circular
+  para ic_launcher_round.webp)
+- **Archivos modificados:**
+  - `res/drawable/ic_launcher_foreground.xml` → eliminado (vector bugdroid)
+  - `res/drawable/ic_launcher_foreground.png` → creado (432×432px)
+  - `res/drawable/ic_launcher_background.xml` → color #3DDC84 → #1A6B5C
+  - `res/mipmap-{mdpi…xxxhdpi}/ic_launcher.webp` → regenerados
+  - `res/mipmap-{mdpi…xxxhdpi}/ic_launcher_round.webp` → regenerados
+- **Fecha de decision:** 2026-09-14
