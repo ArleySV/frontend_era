@@ -237,22 +237,28 @@ Implementado hasta ahora:
 
 ## Compilar y ejecutar
 
-Requisitos: Android Studio (Narwhal o superior recomendado), JDK 17, SDK 37
-(compileSdk; targetSdk 36).
+Requisitos: Android Studio (Narwhal o superior recomendado), JDK 17+ (verificado con
+Temurin 21), SDK 37 (compileSdk; targetSdk 36; minSdk 26).
 
-```bash
+```powershell
 # Windows
-gradlew.bat assembleDebug
+.\gradlew.bat assembleDebug
 
-# Linux/macOS
-./gradlew assembleDebug
+# Release firmado para distribución
+.\gradlew.bat assembleRelease
 ```
 
-> **Configuración:** `NetworkModule.BASE_URL` apunta al backend local de
-> `BACKEND_ERA` (`http://192.168.0.101:8080/api/v1/`, host en la LAN).
+> **Configuración:** la URL se toma de `local.properties` (`backend.url=...`) y se
+> compila en `BuildConfig.BACKEND_URL`; `NetworkModule` usa ese valor. No hay URL
+> hardcodeada. Para el piloto:
+> `https://snowboard-outweigh-crafter.ngrok-free.dev/api/v1/`. `local.properties`
+> no se versiona.
 
-OTP de desarrollo del backend: código fijo `123456` (verificar correo y pasos 2/3
-de recuperación de contraseña).
+> **Despliegue:** pasos completos en
+> [`docs/despliegue-cliente.md`](docs/despliegue-cliente.md).
+
+OTP de desarrollo: `123456` solo con `APP_DEV_MODE=true`; en el piloto
+(`APP_DEV_MODE=false`) el OTP llega por correo.
 
 ## Documentación
 
@@ -260,6 +266,7 @@ de recuperación de contraseña).
 |---|---|
 | [`app/CLAUDE.md`](app/CLAUDE.md) | Reglas permanentes de trabajo, contrato de API, matriz de trazabilidad y estado del repo (**lectura obligatoria**) |
 | [`docs/decisiones-tecnicas.md`](docs/decisiones-tecnicas.md) | Decisiones de arquitectura y dependencias + diseño visual completo (tokens, componentes y las 16 pantallas) |
+| [`docs/despliegue-cliente.md`](docs/despliegue-cliente.md) | Runbook del cliente Android: URL del backend, compilación, instalación, actualización y checklist de validación. |
 | [`docs/requisitos-funcionales.md`](docs/requisitos-funcionales.md) | REQ-FUN-01…14 (copia sincronizada del backend) |
 | [`docs/requisitos-no-funcionales.md`](docs/requisitos-no-funcionales.md) | REQ-NF-01…06 (copia sincronizada del backend) |
 | [`docs/casos-de-uso.md`](docs/casos-de-uso.md) | CU-01…12 (copia sincronizada del backend) |
